@@ -283,6 +283,21 @@ main{overflow-x:clip}
 .fcaps button:hover,.fcaps button:focus-visible{border-color:var(--accent);outline:0}
 .fcaps img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
 .lb img[src*="famine-"]{image-rendering:pixelated;border-radius:0}
+/* ---- faixa de resultados no topo ---- */
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.proof a{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.82rem;color:var(--mute);text-decoration:none;transition:border-color .25s,color .25s}
+.proof a:hover,.proof a:focus-visible{border-color:var(--accent);color:var(--ink);outline:0}
+.proof b{color:var(--accent);font-family:var(--font-display);font-size:1.02rem}
+/* ---- OnlineDesktop ---- */
+#onlinedesktop{margin-top:clamp(48px,8vw,100px)}
+#onlinedesktop .facts{margin:6px 0 20px}
+.odpanel{display:grid;place-items:center;aspect-ratio:1.15;border-radius:16px;border:1px solid var(--line);
+  background:radial-gradient(closest-side,rgba(139,92,246,.28),rgba(236,72,153,.08) 70%,transparent),var(--bg3)}
+.odpanel svg{width:min(60%,240px);height:auto;filter:drop-shadow(0 0 22px rgba(236,72,153,.35))}
+.odorbit{transform-origin:100px 100px;animation:odspin 9s linear infinite}
+@keyframes odspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.odorbit{animation:none}}
+
 /* ---- One Soul: segundo cartão (mesma estrutura, paleta preto/branco + lampião) ---- */
 .fshow.os{margin-top:clamp(96px,14vw,200px);grid-template-columns:minmax(0,1fr) minmax(0,600px)}
 .fshow.os .fcol{order:2}
@@ -427,6 +442,11 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
         <a class="btn primary" href="#trabalhos">Ver trabalhos</a>
         <a class="btn ghost" href="#contato">Falar comigo</a>
       </div>
+      <ul class="proof" aria-label="Alguns números">
+        <li><a href="#famine"><b>14º</b> lugar · Mini Jame Gam #61</a></li>
+        <li><a href="#famine"><b>27º</b> lugar · Mini Jam #224</a></li>
+        <li><a href="#nebulosa"><b>9+</b> apps gratuitos no ar</a></li>
+      </ul>
     </div>
     <div class="orb rv">
       <div class="avatar-wrap">
@@ -573,6 +593,33 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
       <div class="nside">
         <div class="ltile"><img src="img/nebulosa-logo.webp" alt="Logo da Nebulosa Workspace: hexágonos roxo, azul-escuro e laranja" width="848" height="900" loading="lazy"></div>
         <div class="apps" id="apps"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="onlinedesktop" aria-labelledby="od-t">
+    <div class="sec-head rv"><span>// projeto pessoal</span><h2 id="od-t">OnlineDesktop</h2></div>
+    <div class="feature rv">
+      <div>
+        <span class="kind">Em desenvolvimento</span>
+        <h3>Um sistema operacional dentro do navegador</h3>
+        <p>O OnlineDesktop é um <b>computador de entretenimento que roda numa aba</b>: tem barra lateral que funciona como barra de tarefas, apps abertos em janelas e um <b>aquário ilustrado</b> que aparece como tela de descanso quando ninguém mexe.</p>
+        <p>É um site estático, publicado no GitHub Pages, e eu vou juntando nele os meus programas e jogos aos poucos.</p>
+        <dl class="facts">
+          <div><dt>Tipo</dt><dd>Site estático (HTML, CSS e JavaScript)</dd></div>
+          <div><dt>Hospedagem</dt><dd>GitHub Pages</dd></div>
+          <div><dt>Status</dt><dd>Em desenvolvimento, já dá para abrir e usar</dd></div>
+        </dl>
+        <div class="cta"><a class="btn primary" href="https://the-lamp-lighter.github.io/onlinedesktop/" target="_blank" rel="noopener">Abrir o OnlineDesktop</a></div>
+      </div>
+      <div class="nside">
+        <div class="odpanel" role="img" aria-label="Ícone do OnlineDesktop: um anel em degradê do violeta ao rosa, aberto como um C, com uma bolinha ciano em órbita">
+          <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+            <defs><linearGradient id="odg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="url(#odg)" stroke-width="20" stroke-linecap="round" stroke-dasharray="290 100" transform="rotate(42 100 100)"/>
+            <g class="odorbit"><circle cx="100" cy="22" r="8" fill="#22d3ee"/></g>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
